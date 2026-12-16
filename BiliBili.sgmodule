@@ -1,17 +1,15 @@
 #!name=哔哩哔哩每日任务（国际版）
-#!desc=自动获取登录态，每天完成登录、观看、分享与投币任务
+#!desc=扫码获取登录态，每天自动完成登录、观看、分享与投币任务
 #!system=ios
-#!arguments = script_QrCode:#B站Cookie(扫码),script_APP:B站Cookie(APP)
 # 使用说明：
-# 1. 启用模块并开启 MitM（需信任 Surge CA 证书）
-# 2. 打开哔哩哔哩 App，收到「cookie存储成功」通知即完成登录态获取
+# 1. 启用模块，在 Surge 首页长按「哔哩哔哩扫码登录」面板
+# 2. 收到二维码通知后，用哔哩哔哩 App 扫一扫确认登录，收到成功通知即可
 # 3. 每天 07:30 自动执行每日任务，默认投币 5 枚
-# 如打开 App 未抓到登录态：长按模块编辑参数，将 script_QrCode 改为「B站Cookie(扫码)」、script_APP 改为 #，再打开 App 按通知扫码；成功后把 script_QrCode 改回 # 关闭扫码脚本
+# 登录态失效时重复第 1、2 步即可
+
+[Panel]
+哔哩哔哩扫码登录 = script-name=B站扫码登录（国际版）,update-interval=-1
 
 [Script]
 B站每日任务（国际版） = type=cron,cronexp=30 7 * * *,script-path=https://cdn.jsdelivr.net/gh/FinnerGit/surge-scripts@main/BiliBili.js,wake-system=1,timeout=120
-{{{script_APP}}} = type=http-request,pattern=^https://app\.bilibili\.com/(x/resource/domain|x/v2/account/mine)\?,script-path=https://cdn.jsdelivr.net/gh/FinnerGit/surge-scripts@main/BiliBili.js,requires-body=false
-{{{script_QrCode}}} = type=http-response,pattern=^https://app\.bilibili\.com/x/resource/fingerprint\?,script-path=https://cdn.jsdelivr.net/gh/FinnerGit/surge-scripts@main/BiliBili.js,requires-body=false,timeout=30
-
-[MITM]
-hostname = %APPEND% app.bilibili.com
+B站扫码登录（国际版） = type=generic,script-path=https://cdn.jsdelivr.net/gh/FinnerGit/surge-scripts@main/BiliBili.js,argument=qr,timeout=120
