@@ -7,7 +7,7 @@
 安装：在 Surge →「模块」→「安装新模块」填入链接并启用：
 
 ```text
-https://cdn.jsdelivr.net/gh/FinnerGit/surge-scripts@main/BiliBili.sgmodule
+https://cdn.jsdelivr.net/gh/capbeard/surge-scripts@main/BiliBili.sgmodule
 ```
 
 使用：
@@ -25,7 +25,7 @@ https://cdn.jsdelivr.net/gh/FinnerGit/surge-scripts@main/BiliBili.sgmodule
 安装：在 Surge →「模块」→「安装新模块」填入链接并启用：
 
 ```text
-https://cdn.jsdelivr.net/gh/FinnerGit/surge-scripts@main/shengjian/shengjian.sgmodule
+https://cdn.jsdelivr.net/gh/capbeard/surge-scripts@main/shengjian/shengjian.sgmodule
 ```
 
 使用：
