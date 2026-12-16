@@ -1,4 +1,4 @@
-/* 哔哩哔哩每日任务（国际版） Based on ClydeTime BiliBili.js V1.5 */
+/* Patched by FinnerGit: accept message=OK as success (international Bilibili app access_key). Original: ClydeTime/Quantumult BiliBili.js V1.5 */
 /*
 哔哩哔哩每日任务(V1.5)
 
@@ -138,6 +138,8 @@ const baseHeaders = {
 		} else {
 			$.msg($.name, "- 未发现有效cookie信息")
 		}
+	} else if (typeof $argument !== "undefined" && String($argument).includes("qr")) {
+		await getCookie()
 	} else {
 		await signBiliBili()
 	}
