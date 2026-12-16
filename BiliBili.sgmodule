@@ -11,5 +11,5 @@
 哔哩哔哩扫码登录 = script-name=B站扫码登录（国际版）,update-interval=-1
 
 [Script]
-B站每日任务（国际版） = type=cron,cronexp=30 7 * * *,script-path=https://cdn.jsdelivr.net/gh/FinnerGit/surge-scripts@main/BiliBili.js,wake-system=1,timeout=120
-B站扫码登录（国际版） = type=generic,script-path=https://cdn.jsdelivr.net/gh/FinnerGit/surge-scripts@main/BiliBili.js,argument=qr,timeout=120
+B站每日任务（国际版） = type=cron,cronexp=30 7 * * *,script-path=https://cdn.jsdelivr.net/gh/capbeard/surge-scripts@main/BiliBili.js,wake-system=1,timeout=120
+B站扫码登录（国际版） = type=generic,script-path=https://cdn.jsdelivr.net/gh/capbeard/surge-scripts@main/BiliBili.js,argument=qr,timeout=120
