@@ -1,6 +1,7 @@
 // 唯品会签到 - 登录态抓取
 // 打开唯品会签到页时自动保存 Cookie 与请求模板，仅存本机 persistentStore
 const url = $request.url || "";
+if ($request.method === "OPTIONS") { $done({}); } else {
 const headers = $request.headers || {};
 const cookie = headers["Cookie"] || headers["cookie"] || "";
 const auth = headers["Authorization"] || headers["authorization"] || "";
