@@ -39,6 +39,7 @@ function notify(title, sub, body) { $notification.post(title, sub, body); }
   // 1. 签到状态
   const info = await post("/signIn/info", COMMON + "&bussCode=&entranceParam=widgetTask&youngType=0&sceneCode=0");
   let actId = "";
+  console.log("info resp: " + JSON.stringify(info).slice(0, 300));
   if (info && info.code === 1 && info.data) {
     const basic = info.data.basicInfo || {};
     actId = basic.taskActId || "";
