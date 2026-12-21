@@ -40,6 +40,7 @@ function notify(title, sub, body) { $notification.post(title, sub, body); }
   }
   // 1. 签到状态
   const infoBody = $persistentStore.read("vip_info_body") || (COMMON + "&bussCode=&entranceParam=widgetTask&youngType=0&sceneCode=0");
+  console.log("auth len=" + auth.length + " cookie len=" + cookie.length + " infoBody len=" + infoBody.length);
   const info = await post("/signIn/info", infoBody);
   let actId = "";
   console.log("info resp: " + JSON.stringify(info).slice(0, 300));
