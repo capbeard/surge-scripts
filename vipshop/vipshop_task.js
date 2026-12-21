@@ -32,6 +32,7 @@ function notify(title, sub, body) { $notification.post(title, sub, body); }
 (async () => {
   const lines = [];
   if (!cookie) {
+    console.log("唯品会签到: 未抓到登录态");
     notify("唯品会签到", "未抓到登录态", "请打开唯品会签到页一次");
     return $done();
   }
@@ -76,6 +77,7 @@ function notify(title, sub, body) { $notification.post(title, sub, body); }
     }
     lines.push("任务 " + tasks.length + " 个，新领取 " + got + " 个（收藏/加购类需在 App 内完成动作后领奖）");
   }
+  console.log("唯品会每日任务: " + lines.join("；"));
   notify("唯品会每日任务", lines[0] || "", lines.slice(1).join("；"));
   $done();
 })();
