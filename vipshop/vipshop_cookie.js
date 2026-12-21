@@ -46,3 +46,4 @@ if (/act-ug\.vip\.com\/commonTask\//.test(url) && !/getTaskList|getTask\?/.test(
   $persistentStore.write(tpl, "vip_award_template");
 }
 $done({});
+}
