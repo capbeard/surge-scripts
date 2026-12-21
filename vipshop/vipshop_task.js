@@ -9,16 +9,18 @@ const COMMON = "source_app=app&client_type=wap&app_name=shop_iphone&client=iphon
 
 function post(path, body, fullUrl) {
   return new Promise((resolve) => {
+    let replayHeaders = {};
+    try { replayHeaders = JSON.parse($persistentStore.read("vip_headers") || "{}"); } catch (e) {}
     $httpClient.post({
       url: fullUrl || (BASE + path),
-      headers: {
+      headers: Object.assign({}, replayHeaders, {
         "Cookie": cookie,
       "Authorization": auth,
         "User-Agent": ua,
         "Referer": referer,
         "Content-Type": "application/x-www-form-urlencoded",
         "Accept": "application/json"
-      },
+      }),
       body: body,
       timeout: 15
     }, (err, resp, data) => {
