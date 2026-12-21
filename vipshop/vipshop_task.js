@@ -7,10 +7,10 @@ const auth = $persistentStore.read("vip_auth") || "";
 const BASE = "https://act-ug.vip.com";
 const COMMON = "source_app=app&client_type=wap&app_name=shop_iphone&client=iphone&api_key=8cec5243ade04ed3a02c5972bcda0d3f&app_version=9.87.1&mobile_platform=3&time=0&is_front=1&app_theme_mode=0&app_theme_action=0";
 
-function post(path, body) {
+function post(path, body, fullUrl) {
   return new Promise((resolve) => {
     $httpClient.post({
-      url: BASE + path,
+      url: fullUrl || (BASE + path),
       headers: {
         "Cookie": cookie,
       "Authorization": auth,
@@ -41,7 +41,7 @@ function notify(title, sub, body) { $notification.post(title, sub, body); }
   // 1. 签到状态
   const infoBody = $persistentStore.read("vip_info_body") || (COMMON + "&bussCode=&entranceParam=widgetTask&youngType=0&sceneCode=0");
   console.log("auth len=" + auth.length + " cookie len=" + cookie.length + " infoBody len=" + infoBody.length);
-  const info = await post("/signIn/info", infoBody);
+  const info = await post("/signIn/info", infoBody, $persistentStore.read("vip_info_url") || "");
   let actId = "";
   console.log("info resp: " + JSON.stringify(info).slice(0, 300));
   if (info && info.code === 1 && info.data) {
@@ -70,7 +70,7 @@ function notify(title, sub, body) { $notification.post(title, sub, body); }
   // 2. 任务列表：领取收藏/加购/浏览类任务
   if (actId) {
     const listBody = $persistentStore.read("vip_tasklist_body") || ("actId=" + actId + "&" + COMMON + "&youngType=0&entranceParam=&sceneCode=1");
-    const list = await post("/commonTask/getTaskList", listBody);
+    const list = await post("/commonTask/getTaskList", listBody, $persistentStore.read("vip_tasklist_url") || "");
     const tasks = (list && list.data && list.data.taskList) || [];
     let got = 0;
     for (const t of tasks) {
