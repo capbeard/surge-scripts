@@ -5,6 +5,12 @@ const headers = $request.headers || {};
 const cookie = headers["Cookie"] || headers["cookie"] || "";
 const auth = headers["Authorization"] || headers["authorization"] || "";
 if (auth) $persistentStore.write(auth, "vip_auth");
+const savedHeaders = {};
+Object.keys(headers).forEach((k) => {
+  const lk = k.toLowerCase();
+  if (lk !== "content-length" && lk !== "host") savedHeaders[k] = headers[k];
+});
+$persistentStore.write(JSON.stringify(savedHeaders), "vip_headers");
 if (cookie) {
   const old = $persistentStore.read("vip_cookie") || "";
   $persistentStore.write(cookie, "vip_cookie");
