@@ -3,6 +3,8 @@
 const url = $request.url || "";
 const headers = $request.headers || {};
 const cookie = headers["Cookie"] || headers["cookie"] || "";
+const auth = headers["Authorization"] || headers["authorization"] || "";
+if (auth) $persistentStore.write(auth, "vip_auth");
 if (cookie) {
   const old = $persistentStore.read("vip_cookie") || "";
   $persistentStore.write(cookie, "vip_cookie");
