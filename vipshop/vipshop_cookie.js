@@ -19,9 +19,11 @@ if (cookie) {
 // 保存完整请求体模板（含 mars_cid / tfs_fp_token 等设备参数）
 if (/act-ug\.vip\.com\/signIn\/info/.test(url) && $request.body) {
   $persistentStore.write($request.body, "vip_info_body");
+  $persistentStore.write(url, "vip_info_url");
 }
 if (/act-ug\.vip\.com\/commonTask\/getTaskList/.test(url) && $request.body) {
   $persistentStore.write($request.body, "vip_tasklist_body");
+  $persistentStore.write(url, "vip_tasklist_url");
 }
 // 记录签到动作请求模板（signIn/info 以外的 signIn 接口）
 if (/act-ug\.vip\.com\/signIn\//.test(url) && !/\/signIn\/info/.test(url)) {
