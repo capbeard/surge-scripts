@@ -37,7 +37,8 @@ function notify(title, sub, body) { $notification.post(title, sub, body); }
     return $done();
   }
   // 1. 签到状态
-  const info = await post("/signIn/info", COMMON + "&bussCode=&entranceParam=widgetTask&youngType=0&sceneCode=0");
+  const infoBody = $persistentStore.read("vip_info_body") || (COMMON + "&bussCode=&entranceParam=widgetTask&youngType=0&sceneCode=0");
+  const info = await post("/signIn/info", infoBody);
   let actId = "";
   console.log("info resp: " + JSON.stringify(info).slice(0, 300));
   if (info && info.code === 1 && info.data) {
@@ -65,14 +66,16 @@ function notify(title, sub, body) { $notification.post(title, sub, body); }
   }
   // 2. 任务列表：领取收藏/加购/浏览类任务
   if (actId) {
-    const list = await post("/commonTask/getTaskList", "actId=" + actId + "&" + COMMON + "&youngType=0&entranceParam=&sceneCode=1");
+    const listBody = $persistentStore.read("vip_tasklist_body") || ("actId=" + actId + "&" + COMMON + "&youngType=0&entranceParam=&sceneCode=1");
+    const list = await post("/commonTask/getTaskList", listBody);
     const tasks = (list && list.data && list.data.taskList) || [];
     let got = 0;
     for (const t of tasks) {
       const name = t.taskName || "";
       if (/拍照|问答|评价|下单|支付|开通|邀请/.test(name)) continue;
       if (t.taskStatus === 0 && !t.hasGetTask) {
-        const r = await post("/commonTask/getTask", "actId=" + actId + "&" + COMMON + "&youngType=0&entranceParam=&taskId=" + t.taskId + "&unionid=&openid=");
+        const gtBody = listBody.replace(/sceneCode=\d+/, "sceneCode=0") + "&taskId=" + t.taskId + "&unionid=&openid=";
+        const r = await post("/commonTask/getTask", gtBody);
         if (r && r.code === 1) got++;
       }
     }
