@@ -3,6 +3,7 @@
 const cookie = $persistentStore.read("vip_cookie") || "";
 const ua = $persistentStore.read("vip_ua") || "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15";
 const referer = $persistentStore.read("vip_referer") || "https://mst.vip.com/";
+const auth = $persistentStore.read("vip_auth") || "";
 const BASE = "https://act-ug.vip.com";
 const COMMON = "source_app=app&client_type=wap&app_name=shop_iphone&client=iphone&api_key=8cec5243ade04ed3a02c5972bcda0d3f&app_version=9.87.1&mobile_platform=3&time=0&is_front=1&app_theme_mode=0&app_theme_action=0";
 
@@ -12,6 +13,7 @@ function post(path, body) {
       url: BASE + path,
       headers: {
         "Cookie": cookie,
+      "Authorization": auth,
         "User-Agent": ua,
         "Referer": referer,
         "Content-Type": "application/x-www-form-urlencoded",
