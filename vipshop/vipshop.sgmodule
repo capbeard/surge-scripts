@@ -1,0 +1,11 @@
+#!name=唯品会每日签到
+#!desc=每日自动签到与领取收藏/加购类任务。首次使用请打开唯品会签到页抓取登录态，并手动签到一次记录签到接口，之后全自动。
+#!author=capbeard
+#!homepage=https://github.com/capbeard/surge-scripts
+
+[Script]
+唯品会签到-获取登录态 = type=http-request, pattern=^https:\/\/act-ug\.vip\.com\/(signIn|commonTask)\/, script-path=https://cdn.jsdelivr.net/gh/capbeard/surge-scripts@main/vipshop/vipshop_cookie.js, timeout=10, script-update-interval=86400
+唯品会签到-每日任务 = type=cron, cronexp=5 0 * * *, script-path=https://cdn.jsdelivr.net/gh/capbeard/surge-scripts@main/vipshop/vipshop_task.js, timeout=60, script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% act-ug.vip.com
