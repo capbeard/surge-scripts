@@ -1,0 +1,11 @@
+#!name=69云每日签到
+#!desc=打开 69云官网登录一次，自动保存登录态，之后每天 0:05 自动签到。登录态过期时打开官网重新登录一次即可。
+#!author=capbeard
+#!homepage=https://github.com/capbeard/surge-scripts
+
+[Script]
+69云签到-获取登录态 = type=http-request, pattern=^https://[^/]+/uuid/user, script-path=https://cdn.jsdelivr.net/gh/capbeard/surge-scripts@main/69cloud/69cloud_cookie.js, timeout=10, script-update-interval=86400
+69云签到-每日签到 = type=cron, cronexp=5 0 * * *, script-path=https://cdn.jsdelivr.net/gh/capbeard/surge-scripts@main/69cloud/69cloud_task.js, timeout=30, script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% *.holphappyeveryday.com
