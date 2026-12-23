@@ -4,7 +4,7 @@
 
 [Script]
 声荐小助手-获取Cookie = type=http-request, pattern=^https:\/\/xcx\.myinyun\.com:4438\/napi\/, script-path=https://cdn.jsdelivr.net/gh/capbeard/surge-scripts@main/shengjian/shengjian_cookie.js, requires-body=false, timeout=10
-声荐小助手-小红花 = type=cron, cronexp="0 * * * *", wake-system=1, argument=flower, script-path=https://cdn.jsdelivr.net/gh/capbeard/surge-scripts@main/shengjian/shengjian_task.js, timeout=30
+声荐小助手-小红花 = type=cron, cronexp="0 10,22 * * *", wake-system=1, argument=flower, script-path=https://cdn.jsdelivr.net/gh/capbeard/surge-scripts@main/shengjian/shengjian_task.js, timeout=30
 声荐小助手-每日抽奖 = type=cron, cronexp="0 10 * * *", wake-system=1, argument=gift, script-path=https://cdn.jsdelivr.net/gh/capbeard/surge-scripts@main/shengjian/shengjian_task.js, timeout=30
 
 [MITM]
