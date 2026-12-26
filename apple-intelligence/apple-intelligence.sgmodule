@@ -1,0 +1,31 @@
+#!name=Apple Intelligence 准入分流
+#!desc=Siri 核心域名直连并使用真实 IP；Apple Intelligence 准入、匿名令牌签发与隐私计算中继走美国节点。安装后在模块参数里把 policy 改成你配置里的美国策略组名。
+#!arguments=policy:美国-稳
+#!arguments-desc=policy 填配置中已有的美国策略组或节点名，默认「美国-稳」。该节点需支持 UDP/QUIC，不要对这些域名开启 MitM 解密。
+
+[General]
+skip-proxy = %APPEND% guzzoni.apple.com, *.guzzoni.apple.com, *.siri.apple.com
+always-real-ip = %APPEND% guzzoni.apple.com, *.guzzoni.apple.com, *.siri.apple.com
+
+[Rule]
+# Siri 核心：直连 + 真实 IP
+DOMAIN,guzzoni.apple.com,DIRECT
+DOMAIN-SUFFIX,guzzoni.apple.com,DIRECT
+DOMAIN-SUFFIX,siri.apple.com,DIRECT
+DOMAIN,dejavu.apple.com,DIRECT
+DOMAIN,sequoia.apple.com,DIRECT
+DOMAIN-SUFFIX,smoot.apple.com,DIRECT
+
+# Apple Intelligence 准入、盲签名签发与隐私计算中继：美国节点
+DOMAIN,gspe1-ssl.ls.apple.com,{{{policy}}}
+DOMAIN-SUFFIX,issuer.apple.com,{{{policy}}}
+DOMAIN,ropes.apple.com,{{{policy}}}
+DOMAIN,mask-api.icloud.com,{{{policy}}}
+DOMAIN,mask.icloud.com,{{{policy}}}
+DOMAIN,mask-h2.icloud.com,{{{policy}}}
+DOMAIN-SUFFIX,app.apple.com,{{{policy}}}
+DOMAIN,apple-relay.apple.com,{{{policy}}}
+DOMAIN,apple-relay.cloudflare.com,{{{policy}}}
+DOMAIN,apple-relay.fastly-edge.com,{{{policy}}}
+DOMAIN,apple-relay.akamaized.net,{{{policy}}}
+DOMAIN,cp4.cloudflare.com,{{{policy}}}
