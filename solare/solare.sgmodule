@@ -1,0 +1,5 @@
+#!name=Solare 直连
+#!desc=Solare 控制台走直连，避免代理 IP 与设备时区不一致导致注册被拒或账号被标记。安装后启用即可，无需设置参数。
+
+[Rule]
+DOMAIN-SUFFIX,solare.cc,DIRECT
