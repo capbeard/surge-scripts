@@ -1,14 +1,25 @@
 # Surge 脚本
 
+给 iPhone Surge 用的模块与脚本合集。安装方式统一：在 Surge →「模块」→「安装新模块」，填入对应链接并启用。
+
+## 模块一览
+
+| 模块 | 用途 | 安装链接 |
+| --- | --- | --- |
+| 哔哩哔哩每日任务（国际版） | 每天自动登录、观看、分享、投币 | `https://cdn.jsdelivr.net/gh/capbeard/surge-scripts@main/BiliBili.sgmodule` |
+| 声荐小助手 | 自动领小红花与每日抽奖 | `https://cdn.jsdelivr.net/gh/capbeard/surge-scripts@main/shengjian/shengjian.sgmodule` |
+| Apple Intelligence 准入分流 | Siri 核心域名直连、AI 准入与隐私计算走美国节点 | `https://cdn.jsdelivr.net/gh/capbeard/surge-scripts@main/apple-intelligence/apple-intelligence.sgmodule` |
+| 机场用量面板 | Surge 首页显示各机场已用/总量、百分比与到期天数 | `https://cdn.jsdelivr.net/gh/capbeard/surge-scripts@main/airport-panel/airport-panel.sgmodule` |
+| 69云每日签到 | 每天自动在 69云官网签到 | `https://cdn.jsdelivr.net/gh/capbeard/surge-scripts@main/69cloud/69cloud.sgmodule` |
+| Solare 直连 | Solare 走直连，避免代理 IP 被注册风控拦截 | `https://cdn.jsdelivr.net/gh/capbeard/surge-scripts@main/solare/solare.sgmodule` |
+| 网易云音乐 | 广告拦截与界面/权益增强（上游 your98k，需 MitM） | `https://cdn.jsdelivr.net/gh/capbeard/surge-scripts@main/netease/netease.sgmodule` |
+| 唯品会每日签到 | 自动签到与收藏/加购任务（实验中） | `https://cdn.jsdelivr.net/gh/capbeard/surge-scripts@main/vipshop/vipshop.sgmodule` |
+
+带独立说明的模块见各目录内 README（69cloud / airport-panel / apple-intelligence / solare）。
+
 ## 哔哩哔哩每日任务（国际版）
 
 每天自动完成登录、观看、分享与投币任务（默认投币 5 枚）。
-
-安装：在 Surge →「模块」→「安装新模块」填入链接并启用：
-
-```text
-https://cdn.jsdelivr.net/gh/capbeard/surge-scripts@main/BiliBili.sgmodule
-```
 
 使用：
 
@@ -21,12 +32,6 @@ https://cdn.jsdelivr.net/gh/capbeard/surge-scripts@main/BiliBili.sgmodule
 ## 声荐小助手
 
 自动抓取微信小程序「声荐小助手」登录态，每天领取小红花与每日抽奖。
-
-安装：在 Surge →「模块」→「安装新模块」填入链接并启用：
-
-```text
-https://cdn.jsdelivr.net/gh/capbeard/surge-scripts@main/shengjian/shengjian.sgmodule
-```
 
 使用：
 
