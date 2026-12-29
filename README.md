@@ -1,5 +1,7 @@
 # Surge 脚本
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/capbeard/surge-scripts?style=flat)](https://github.com/capbeard/surge-scripts/stargazers)
+
 给 iPhone Surge 用的模块与脚本合集。安装方式统一：在 Surge →「模块」→「安装新模块」，填入对应链接并启用。
 
 ## 模块一览
